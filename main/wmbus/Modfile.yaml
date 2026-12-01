@@ -2,7 +2,7 @@
 modfileVersion: "v1"
 id: github.com/SENERGY-Platform/mgw-wmbus-module
 name: wmbus Module
-version: v0.0.12
+version: v0.0.13
 type: device-connector
 deploymentType: single
 description: ""
@@ -64,3 +64,21 @@ configs:
     userInput:
       type: text
       name: Nimbus Device Name
+
+fileGroups:
+  meters:
+    userInput:
+      name: Meters
+      description: One file per meter in wmbusmeters format (name, id, driver, key). The file name is free.
+    targets:
+      - basePath: /wmbusmeters_data/etc/wmbusmeters.d
+        services:
+          - wmbusmeters
+  drivers:
+    userInput:
+      name: Drivers
+      description: Additional wmbusmeters drivers for meters without a built-in driver. The file name must end in .xmq.
+    targets:
+      - basePath: /wmbusmeters_data/etc/wmbusmeters.drivers.d
+        services:
+          - wmbusmeters
