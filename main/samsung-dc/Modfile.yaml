@@ -3,7 +3,7 @@ modfileVersion: "v1"
 id: github.com/SENERGY-Platform/mgw-samsung-dc-module
 name: Samsung Device-Connector
 description: "Reads Samsung refrigerators locally over OCF/CoAP in the LAN and reports temperatures, door states and energy values. Writes setpoints and rapid cooling back. One deployment serves several appliances. The client identity of the connector has to be granted access on each appliance once."
-version: v0.0.1
+version: v0.0.2
 type: device-connector
 deploymentType: single
 license: "Apache License 2.0"
@@ -20,7 +20,7 @@ dependencies:
 services:
   mgw-samsung-dc:
     name: mgw-samsung-dc
-    image: ghcr.io/senergy-platform/mgw-samsung-dc:v0.0.1
+    image: ghcr.io/senergy-platform/mgw-samsung-dc:v0.0.2
 volumes:
   client_cert:
     - mountPoint: /data/client-cert
