@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SENERGY-Platform/mgw-modfile-lib/main/schema/v1.json
+modfileVersion: "v1"
+id: github.com/SENERGY-Platform/mgw-gasguard-bridge
+name: gasGuard Bridge
+description: "Sets the meter reading of iQ energyGuard gasGuard gas meter readers over their local HTTP interface, on commands that the Mqtt Device-Connector publishes on the local broker."
+version: v0.1.0
+type: device-connector
+deploymentType: single
+license: "Apache License 2.0"
+dependencies:
+  github.com/SENERGY-Platform/mgw-mqtt-broker:
+    version: <v2.0.0
+    requiredServices:
+      broker:
+        - refVar: MQTT_BROKER
+          template: "tcp://{ref}:1881"
+          services:
+            - gasguard-bridge
+services:
+  gasguard-bridge:
+    name: gasguard-bridge
+    image: ghcr.io/senergy-platform/mgw-gasguard-bridge:v0.1.0
+secrets:
+  gasguard-password:
+    optional: true
+    type: api-key
+    targets:
+      - refVar: GASGUARD_PASSWORD
+        services:
+          - gasguard-bridge
+    userInput:
+      name: gasGuard Password
+      description: "Web password of the gasGuards, the same for all. Leave empty if they have none."
+      group: gasguard
+configs:
+  devices:
+    dataType: string
+    targets:
+      - refVar: DEVICES
+        services:
+          - gasguard-bridge
+    userInput:
+      type: text
+      name: Devices
+      description: 'JSON list of the gasGuards, e.g. [{"topic":"gasguard/01","address":"192.168.4.1"}]. "topic" is the MQTT prefix of the device in the platform, "address" the host or host:port of its web interface.'
+      group: gasguard
+  mqttClientId:
+    dataType: string
+    value: "mgw-gasguard-bridge"
+    targets:
+      - refVar: MQTT_CLIENT_ID
+        services:
+          - gasguard-bridge
+  httpTimeout:
+    dataType: string
+    value: "90s"
+    targets:
+      - refVar: HTTP_TIMEOUT
+        services:
+          - gasguard-bridge
+  settleTime:
+    dataType: string
+    value: "3s"
+    targets:
+      - refVar: SETTLE_TIME
+        services:
+          - gasguard-bridge
+  maxCommandAge:
+    dataType: string
+    value: "60s"
+    targets:
+      - refVar: MAX_COMMAND_AGE
+        services:
+          - gasguard-bridge
+  applyTolerance:
+    dataType: string
+    value: "5"
+    targets:
+      - refVar: APPLY_TOLERANCE
+        services:
+          - gasguard-bridge
+  maxReading:
+    dataType: string
+    value: "99999999"
+    targets:
+      - refVar: MAX_READING
+        services:
+          - gasguard-bridge
+  publishLive:
+    dataType: string
+    value: "true"
+    targets:
+      - refVar: PUBLISH_LIVE
+        services:
+          - gasguard-bridge
+  debug:
+    dataType: string
+    value: "false"
+    targets:
+      - refVar: DEBUG
+        services:
+          - gasguard-bridge
+inputGroups:
+  gasguard:
+    name: "gasGuard"
