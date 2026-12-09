@@ -2,14 +2,14 @@ modfileVersion: "v1"
 id: github.com/SENERGY-Platform/mgw-process-module
 name: Process Module
 description: "Runs processes deployed from the cloud on the gateway with the automation-engine (MODE=fog, SQLite)."
-version: v2.26.0
+version: v2.27.0
 type: add-on
 deploymentType: single
 license: "Apache License 2.0"
 services:
   automation-engine:
     name: automation-engine
-    image: ghcr.io/senergy-platform/automation-engine:v0.47.0
+    image: ghcr.io/senergy-platform/automation-engine:v0.54.1
     requiredServices:
       - process-io-db
   # Postgres of process-io-worker from v1.x, kept for this version only: the engine takes its
@@ -60,7 +60,7 @@ dependencies:
     version: "<v1.0.0"
     requiredServices:
       manager:
-        - refVar: DEVICE_MANAGER_URL
+        - refVar: GATEWAY_DEVICE_MANAGER_URL
           template: "http://{ref}"
           services:
             - automation-engine
