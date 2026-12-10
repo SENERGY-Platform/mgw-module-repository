@@ -3,7 +3,7 @@ modfileVersion: "v1"
 id: github.com/SENERGY-Platform/mgw-samsung-dc-module
 name: Samsung Device-Connector
 description: "Reads Samsung refrigerators locally over OCF/CoAP in the LAN and reports temperatures, door states and energy values. Writes setpoints and rapid cooling back. One deployment serves several appliances. The client identity of the connector has to be granted access on each appliance once."
-version: v0.0.2
+version: v0.1.0
 type: device-connector
 deploymentType: single
 license: "Apache License 2.0"
@@ -20,7 +20,7 @@ dependencies:
 services:
   mgw-samsung-dc:
     name: mgw-samsung-dc
-    image: ghcr.io/senergy-platform/mgw-samsung-dc:v0.0.2
+    image: ghcr.io/senergy-platform/mgw-samsung-dc:v0.1.0
 volumes:
   client_cert:
     - mountPoint: /data/client-cert
@@ -123,6 +123,45 @@ configs:
       type: text
       name: Poll Interval Doors
       description: "How often the door state is read, e.g. 10s"
+  doorsReportChanges:
+    dataType: string
+    value: "false"
+    options:
+      - "false"
+      - "true"
+    optional: true
+    targets:
+      - refVar: DOORS_REPORT_CHANGES
+        services:
+          - mgw-samsung-dc
+    userInput:
+      type: text
+      name: Report Door Changes
+      description: "Read the doors every Door Change Poll Interval and send an event only when they change. Poll Interval Doors is then ignored"
+  doorsChangePollInterval:
+    dataType: string
+    value: "2s"
+    optional: true
+    targets:
+      - refVar: DOORS_CHANGE_POLL_INTERVAL
+        services:
+          - mgw-samsung-dc
+    userInput:
+      type: text
+      name: Door Change Poll Interval
+      description: "How often the doors are read while door changes are reported, e.g. 2s"
+  doorsHeartbeatInterval:
+    dataType: string
+    value: "300s"
+    optional: true
+    targets:
+      - refVar: DOORS_HEARTBEAT_INTERVAL
+        services:
+          - mgw-samsung-dc
+    userInput:
+      type: text
+      name: Door Heartbeat Interval
+      description: "Longest time without a door event while door changes are reported, e.g. 300s"
   pollIntervalTemperatures:
     dataType: string
     value: "60s"
