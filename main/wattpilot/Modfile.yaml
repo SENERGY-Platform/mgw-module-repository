@@ -3,7 +3,7 @@ modfileVersion: "v1"
 id: github.com/SENERGY-Platform/mgw-wattpilot-dc-module
 name: Wattpilot
 description: "Connects Fronius Wattpilot wallboxes via the Wattpilot portal export. Provides the charged energy as a meter reading per wallbox and links vehicles (charging chips) to the wallbox for the time of each charging session."
-version: v0.1.0
+version: v0.1.1
 type: device-connector
 deploymentType: single
 license: "Apache License 2.0"
@@ -28,7 +28,7 @@ dependencies:
 services:
   connector:
     name: connector
-    image: ghcr.io/senergy-platform/mgw-wattpilot-dc:v0.1.0
+    image: ghcr.io/senergy-platform/mgw-wattpilot-dc:v0.1.1
 volumes:
   state:
     - mountPoint: /data
