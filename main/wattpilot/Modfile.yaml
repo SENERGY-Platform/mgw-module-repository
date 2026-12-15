@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/SENERGY-Platform/mgw-modfile-lib/main/schema/v1.json
+modfileVersion: "v1"
+id: github.com/SENERGY-Platform/mgw-wattpilot-dc-module
+name: Wattpilot
+description: "Connects Fronius Wattpilot wallboxes via the Wattpilot portal export. Provides the charged energy as a meter reading per wallbox and links vehicles (charging chips) to the wallbox for the time of each charging session."
+version: v0.1.0
+type: device-connector
+deploymentType: single
+license: "Apache License 2.0"
+author: InfAI (CC SES)
+dependencies:
+  github.com/SENERGY-Platform/mgw-mqtt-broker:
+    version: <v2.0.0
+    requiredServices:
+      broker:
+        - refVar: MGW_MQTT_BROKER
+          template: "tcp://{ref}:1881"
+          services:
+            - connector
+  github.com/SENERGY-Platform/mgw-cloud-proxy/mgw-module:
+    version: <v1.0.0
+    requiredServices:
+      gateway:
+        - refVar: PLATFORM_API_URL
+          template: "http://{ref}:80"
+          services:
+            - connector
+services:
+  connector:
+    name: connector
+    image: ghcr.io/senergy-platform/mgw-wattpilot-dc:v0.1.0
+volumes:
+  state:
+    - mountPoint: /data
+      services:
+        - connector
+inputGroups:
+  wallboxes:
+    name: Wallboxes
+  import:
+    name: History Import
+configs:
+  exportKeys:
+    dataType: string
+    isList: true
+    targets:
+      - refVar: EXPORT_KEYS
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Export Keys
+      description: "One export key per wallbox, from the Wattpilot portal."
+      group: wallboxes
+  pollInterval:
+    dataType: string
+    value: "15m"
+    optional: true
+    targets:
+      - refVar: POLL_INTERVAL
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Poll Interval
+      group: wallboxes
+  lookback:
+    dataType: string
+    value: "7d"
+    optional: true
+    targets:
+      - refVar: LOOKBACK
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Lookback
+      description: "How far back each poll reads the sessions."
+      group: wallboxes
+  importFrom:
+    dataType: string
+    value: ""
+    optional: true
+    targets:
+      - refVar: IMPORT_FROM
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Import From
+      description: "Empty for no import, a date (2026-01-31) or all. Runs once per value and wallbox."
+      group: import
+  importChunk:
+    dataType: string
+    value: "180d"
+    optional: true
+    targets:
+      - refVar: IMPORT_CHUNK
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Import Chunk
+      description: "Time range of one request during the import."
+      group: import
+  importEmptyChunks:
+    dataType: int
+    value: 1
+    optional: true
+    targets:
+      - refVar: IMPORT_EMPTY_CHUNKS
+        services:
+          - connector
+    userInput:
+      type: number
+      name: Import Empty Chunks
+      description: "With import from all: stop after that many empty chunks in a row."
+      group: import
+  stateFile:
+    dataType: string
+    value: "/data/state.json"
+    targets:
+      - refVar: STATE_FILE
+        services:
+          - connector
+  logLevel:
+    dataType: string
+    value: "info"
+    options:
+      - "debug"
+      - "info"
+      - "warn"
+      - "error"
+    optional: true
+    targets:
+      - refVar: LOG_LEVEL
+        services:
+          - connector
+    userInput:
+      type: text
+      name: Log Level
